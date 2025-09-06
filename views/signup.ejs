@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup Page</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl p-8 max-w-sm w-full">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Sign Up</h1>
+
+    <!-- Signup Form -->
+    <form action="/signup" method="POST" class="space-y-4">
+      <input type="text" name="name" placeholder="Full Name" required
+        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-200">
+
+      <input type="email" name="email" placeholder="Email" required
+        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-200">
+
+      <input type="password" name="password" placeholder="Password" required
+        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-200">
+
+      <button type="submit"
+        class="w-full py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg shadow-md">
+        Sign Up
+      </button>
+    </form>
+
+    <p class="mt-4 text-sm text-gray-600 text-center">
+      Already have an account?
+      <a href="/login" class="text-blue-500 hover:underline">Login</a>
+    </p>
+
+    <!-- Divider -->
+    <div class="flex items-center my-6">
+      <hr class="flex-grow border-gray-300">
+      <span class="px-2 text-gray-500 text-sm">or</span>
+      <hr class="flex-grow border-gray-300">
+    </div>
+
+    <!-- Google Signup/Login Button -->
+    <a href="/auth/google"
+       class="flex items-center justify-center gap-2 w-full py-3 px-5 
+              bg-red-500 hover:bg-red-600 text-white font-semibold rounded-lg 
+              shadow-md transition duration-200">
+      <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+        <path fill="currentColor"
+          d="M488 261.8c0-17.8-1.5-35.2-4.4-52H249v98.5h135.9c-6 32.5-24.1 
+          59.9-51.2 78.3v65.1h82.7c48.4-44.6 76.6-110.4 
+          76.6-189.9zM249 492c67.6 0 124.3-22.4 
+          165.7-60.6l-82.7-65.1c-23 15.4-52.5 24.5-83 
+          24.5-63.8 0-117.9-43-137.3-100.8H28.5v63.4C69.8 
+          437.3 153.2 492 249 492zm-137.3-195c-9.6-28.6-9.6-59.4 
+          0-88h-83v-63.4C68.9 75.7 132.8 28 249 
+          28c58.1 0 110.5 20.5 151.6 60.7L319 
+          154.3c-23.1-22.2-54.3-35.3-87.9-35.3-63.8 
+          0-117.9 43-137.3 100.8H28.5v63.4h83.2z"/>
+      </svg>
+      Sign Up with Google
+    </a>
+  </div>
+
+</body>
+</html>
