@@ -7,43 +7,86 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 flex items-center justify-center h-screen">
+<body class="h-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
 
-  <div class="bg-white shadow-lg rounded-2xl p-8 max-w-sm w-full">
-    <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Login</h1>
+  <div class="bg-white/90 backdrop-blur-md shadow-2xl rounded-2xl p-8 max-w-sm w-full transform transition hover:scale-105">
+    <h1 class="text-3xl font-extrabold text-gray-800 mb-6 text-center">Welcome Back 👋</h1>
 
     <!-- Local Login Form -->
-    <form action="/login" method="POST" class="space-y-4">
-      <input type="email" name="email" placeholder="Email" required
-        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-200">
-      
-      <input type="password" name="password" placeholder="Password" required
-        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring focus:ring-blue-200">
-      
+    <form action="/login" method="POST" class="space-y-6">
+      <!-- Email -->
+      <div class="relative">
+        <input type="email" name="email" id="email" placeholder=" " required
+          class="peer w-full px-4 pt-5 pb-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+        <label for="email"
+          class="absolute left-4 top-2.5 text-gray-400 text-sm transition-all 
+                 peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-500 
+                 peer-placeholder-shown:text-base peer-focus:top-2.5 peer-focus:text-sm peer-focus:text-indigo-500">
+          Email
+        </label>
+      </div>
+
+      <!-- Password with Show/Hide -->
+      <div class="relative">
+        <input id="password" type="password" name="password" placeholder=" " required
+          class="peer w-full px-4 pt-5 pb-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400 pr-10">
+        <label for="password"
+          class="absolute left-4 top-2.5 text-gray-400 text-sm transition-all 
+                 peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-500 
+                 peer-placeholder-shown:text-base peer-focus:top-2.5 peer-focus:text-sm peer-focus:text-indigo-500">
+          Password
+        </label>
+
+        <!-- Toggle Button -->
+        <button type="button" id="togglePassword" 
+          class="absolute right-3 top-3 text-gray-500 hover:text-gray-700 focus:outline-none">
+          <!-- Eye (visible) -->
+          <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" 
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 
+                 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <!-- Eye Off (hidden) -->
+          <svg id="eyeSlashIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" 
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 
+                 0-8.268-2.943-9.542-7a9.97 9.97 0 
+                 012.043-3.362M9.88 9.88a3 3 0 
+                 104.243 4.243M6.1 6.1l11.8 11.8" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Submit Button -->
       <button type="submit"
-        class="w-full py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg shadow-md">
+        class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg transition transform hover:scale-105">
         Login
       </button>
     </form>
 
+    <!-- Signup Link -->
     <p class="mt-4 text-sm text-gray-600 text-center">
       Don’t have an account?
-      <a href="/signup" class="text-blue-500 hover:underline">Sign up</a>
+      <a href="/signup" class="text-indigo-600 font-medium hover:underline">Sign up</a>
     </p>
 
     <!-- Divider -->
     <div class="flex items-center my-6">
-      <hr class="flex-grow border-gray-300">
-      <span class="px-2 text-gray-500 text-sm">or</span>
-      <hr class="flex-grow border-gray-300">
+      <div class="flex-grow border-t border-gray-300"></div>
+      <span class="px-3 text-gray-500 text-sm">or</span>
+      <div class="flex-grow border-t border-gray-300"></div>
     </div>
 
     <!-- Google Login Button -->
     <a href="/auth/google"
-       class="flex items-center justify-center gap-2 w-full py-3 px-5 
-              bg-red-500 hover:bg-red-600 text-white font-semibold rounded-lg 
-              shadow-md transition duration-200">
-      <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+       class="flex items-center justify-center gap-3 w-full py-3 px-5 
+              bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl 
+              shadow-lg transition transform hover:scale-105">
+      <svg class="w-5 h-5 animate-pulse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
         <path fill="currentColor"
           d="M488 261.8c0-17.8-1.5-35.2-4.4-52H249v98.5h135.9c-6 32.5-24.1 
           59.9-51.2 78.3v65.1h82.7c48.4-44.6 76.6-110.4 
@@ -56,9 +99,24 @@
           154.3c-23.1-22.2-54.3-35.3-87.9-35.3-63.8 
           0-117.9 43-137.3 100.8H28.5v63.4h83.2z"/>
       </svg>
-      Login with Google
+      Continue with Google
     </a>
   </div>
+
+  <!-- Password Toggle Script -->
+  <script>
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const eyeIcon = document.getElementById("eyeIcon");
+    const eyeSlashIcon = document.getElementById("eyeSlashIcon");
+
+    togglePassword.addEventListener("click", () => {
+      const type = passwordInput.type === "password" ? "text" : "password";
+      passwordInput.type = type;
+      eyeIcon.classList.toggle("hidden");
+      eyeSlashIcon.classList.toggle("hidden");
+    });
+  </script>
 
 </body>
 </html>

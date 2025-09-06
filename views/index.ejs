@@ -4,28 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 flex items-center justify-center h-screen">
+<body class="h-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
 
-  <div class="bg-white shadow-lg rounded-2xl p-10 max-w-md w-full text-center">
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">Welcome</h1>
+  <div class="bg-white/80 backdrop-blur-lg shadow-2xl rounded-2xl p-10 max-w-md w-full text-center transform transition hover:scale-105">
+    <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Welcome 🎉</h1>
+    <p class="text-gray-600 mb-6">Your personalized contact app</p>
 
     <% if (user) { %>
       <p class="text-gray-700 mb-4">
-        Hello, <span class="font-semibold"><%= user.displayName || user.name %></span> 👋
+        Hello, <span class="font-semibold text-indigo-600"><%= user.displayName || user.name %></span> 👋
       </p>
       <div class="space-y-3">
         <a href="/dashboard" 
-           class="block w-full py-3 px-5 bg-blue-500 hover:bg-blue-600 
-                  text-white font-semibold rounded-lg shadow-md transition duration-200">
-          Go to Dashboard
+           class="block w-full py-3 px-5 bg-indigo-600 hover:bg-indigo-700 
+                  text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition duration-200">
+          🚀 Go to Dashboard
         </a>
         <a href="/logout" 
-           class="block w-full py-3 px-5 bg-gray-500 hover:bg-gray-600 
-                  text-white font-semibold rounded-lg shadow-md transition duration-200">
-          Logout
+           class="block w-full py-3 px-5 bg-gray-600 hover:bg-gray-700 
+                  text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition duration-200">
+          🔒 Logout
         </a>
       </div>
     <% } else { %>
@@ -33,9 +33,9 @@
         <!-- Google Login -->
         <a href="/auth/google" 
            class="flex items-center justify-center gap-2 w-full py-3 px-5 
-                  bg-red-500 hover:bg-red-600 text-white font-semibold rounded-lg 
-                  shadow-md transition duration-200">
-          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+                  bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl 
+                  shadow-lg hover:shadow-xl transition transform hover:scale-105">
+          <svg class="w-5 h-5 animate-pulse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
             <path fill="currentColor"
               d="M488 261.8c0-17.8-1.5-35.2-4.4-52H249v98.5h135.9c-6 
               32.5-24.1 59.9-51.2 78.3v65.1h82.7c48.4-44.6 
@@ -53,16 +53,16 @@
 
         <!-- Manual Login -->
         <a href="/login" 
-           class="block w-full py-3 px-5 bg-blue-500 hover:bg-blue-600 
-                  text-white font-semibold rounded-lg shadow-md transition duration-200">
-          Login with Email
+           class="flex items-center justify-center gap-2 w-full py-3 px-5 bg-blue-500 hover:bg-blue-600 
+                  text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105">
+          📧 Login with Email
         </a>
 
         <!-- Manual Signup -->
         <a href="/signup" 
-           class="block w-full py-3 px-5 bg-green-500 hover:bg-green-600 
-                  text-white font-semibold rounded-lg shadow-md transition duration-200">
-          Create an Account
+           class="flex items-center justify-center gap-2 w-full py-3 px-5 bg-green-500 hover:bg-green-600 
+                  text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition transform hover:scale-105">
+          ✨ Create an Account
         </a>
       </div>
     <% } %>
